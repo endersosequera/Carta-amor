@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Daniela ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: #fff0f3; color: #590d22; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+        
+        /* Pantalla de inicio */
+        #pantalla-inicio {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; text-align: center; padding: 20px;
+        }
+        #pantalla-inicio h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ff4d6d; margin-bottom: 10px; }
+        .btn-musica {
+            background: #ff4d6d; color: white; border: none; padding: 20px 40px;
+            font-size: 1.3rem; border-radius: 50px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4); transition: transform 0.2s;
+            display: flex; align-items: center; gap: 10px; margin-top: 30px;
+            animation: pulse 1.5s infinite;
+        }
+        .btn-musica:hover { transform: scale(1.05); }
+        .icono-musica { font-size: 1.8rem; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 77, 109, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); } }
+
+        /* Fondo y corazones */
+        .hearts-bg { position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart-bg { position: absolute; color: #ffb3c1; animation: floatUp 10s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(100vh); opacity: 0; } 100% { transform: translateY(-10vh); opacity: 1; } }
+        
+        .container { max-width: 600px; width: 90%; text-align: center; padding: 40px 20px; z-index: 1; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ff4d6d; margin-bottom: 10px; }
+        .subtitle { font-size: 1rem; color: #a4133c; margin-bottom: 30px; }
+        
+        /* Galería de fotos */
+        .photo-scroll { display: flex; justify-content: center; gap: 10px; margin: 30px 0; flex-wrap: wrap; }
+        .photo-scroll img { width: 45%; max-width: 250px; border-radius: 15px; border: 3px solid white; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* Contador y mensaje */
+        .counter-box, .message-box { background: white; padding: 20px; border-radius: 20px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(255,77,109,0.2); }
+        .counter-number { font-size: 3rem; color: #ff4d6d; margin: 0; font-weight: bold; }
+        .message-box { font-style: italic; line-height: 1.6; border-left: 5px solid #ff4d6d; }
+        
+        /* Ruleta */
+        .wheel-container { position: relative; width: 300px; height: 300px; margin: 0 auto 30px; }
+        .wheel { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(#ff758f 0deg 72deg, #ffb3c1 72deg 144deg, #ff758f 144deg 216deg, #ffb3c1 216deg 288deg, #ff758f 288deg 360deg); border: 10px solid white; box-shadow: 0 0 20px rgba(0,0,0,0.2); transition: transform 4s cubic-bezier(0.25, 0.1, 0.15, 1); position: relative; overflow: hidden; }
+        .wheel-img { position: absolute; width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid white; }
+        .img-1 { top: 15%; left: 25%; } .img-2 { top: 15%; right: 25%; } .img-3 { bottom: 15%; right: 25%; } .img-4 { bottom: 15%; left: 25%; } .img-5 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ff4d6d; z-index: 10; }
+        .spin-btn { background: #ff4d6d; color: white; border: none; padding: 15px 30px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; font-weight: bold; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(255,77,109,0.4); }
+        #resultado { font-size: 1.5rem; font-weight: bold; color: #ff4d6d; min-height: 40px; margin-bottom: 20px; font-family: 'Dancing Script', cursive; }
+        
+        /* Cupones */
+        .coupons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+        .coupon { background: white; border: 2px dashed #ff4d6d; padding: 15px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; color: #ff4d6d; width: 200px; }
+        .coupon.used { background: #eee; color: #aaa; text-decoration: line-through; }
+        
+        /* Pregunta final */
+        .question-box { background: white; padding: 30px; border-radius: 20px; margin: 40px 0; box-shadow: 0 10px 20px rgba(255,77,109,0.3); border: 2px solid #ffb3c1; }
+        .question-box h2 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 2rem; margin-top: 0; margin-bottom: 20px; }
+        .btn-container { display: flex; justify-content: center; gap: 20px; position: relative; height: 60px; }
+        .btn-si { background: #ff4d6d; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 5px 15px rgba(255,77,109,0.4); transition: transform 0.2s; }
+        .btn-si:hover { transform: scale(1.1); }
+        .btn-no { background: white; color: #590d22; border: 2px solid #ccc; padding: 15px 40px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; font-weight: bold; position: absolute; right: 0; transition: all 0.2s ease; }
+        
+        /* La Carta Sorpresa */
+        .sobre-oculto { display: none; margin-top: 30px; }
+        .sobre-oculto.activo { display: block; animation: abrirCarta 1s ease-out forwards; }
+        .carta { background: #fffaf0; padding: 30px; border-radius: 10px; border: 2px solid #ffb3c1; box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center; position: relative; }
+        .carta h2 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 2rem; margin-top: 0; }
+        .carta p { line-height: 1.6; font-size: 1.1rem; }
+        .carta .firma { font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: #ff4d6d; margin-top: 20px; }
+        @keyframes abrirCarta {
+            0% { transform: scale(0.5) translateY(100px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        
+        footer { font-size: 0.8rem; color: #a4133c; padding: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio">
+        <h1>Enderson & Daniela</h1>
+        <p class="subtitle">Una historia llena de amor...</p>
+        <button id="btn-iniciar" class="btn-musica">
+            <span class="icono-musica">🎵</span> 
+            Presiona aquí para empezar
+        </button>
+    </div>
+
+    <div id="contenido-pagina" style="display: none;">
+        <div class="hearts-bg" id="hearts-bg"></div>
+        <div class="container">
+            <h1>Enderson & Daniela</h1>
+            <p class="subtitle">Nuestra historia de amor</p>
+            
+            <div class="photo-scroll"><img src="https://i.ibb.co/nJ1BpDh/IMG-20261128-WA0009.jpg"></div>
+            
+            <div class="counter-box">
+                <p class="counter-number" id="days">101</p>
+                <p class="counter-text">Días juntos y contando...</p>
+            </div>
+            
+            <div class="message-box">
+                <p>"Eres mi lugar favorito en el mundo… y también mi persona favorita para molestar. 😏 Lo que más amo de ti es esa mezcla de dulzura y locura que solo tú tienes. Gracias por elegirme cada día. Te amo, mi vida. ❤️"</p>
+            </div>
+            
+            <div class="photo-scroll">
+                <img src="https://i.ibb.co/pj966yXj/IMG-20261128-WA0008.jpg"><img src="https://i.ibb.co/rYBL2qJ/IMG-20261128-WA0007.jpg">
+            </div>
+            
+            <h3 style="color: #ff4d6d; margin-top: 40px;">¡Gira la ruleta!</h3>
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <div class="wheel" id="wheel">
+                    <img src="https://i.ibb.co/nJ1BpDh/IMG-20261128-WA0009.jpg" class="wheel-img img-1">
+                    <img src="https://i.ibb.co/pj966yXj/IMG-20261128-WA0008.jpg" class="wheel-img img-2">
+                    <img src="https://i.ibb.co/rYBL2qJ/IMG-20261128-WA0007.jpg" class="wheel-img img-3">
+                    <img src="https://i.ibb.co/WpFHXGxP/IMG-20261128-WA0006.jpg" class="wheel-img img-4">
+                    <img src="https://i.ibb.co/Fqcq7VXZ/IMG-20261128-WA0005.jpg" class="wheel-img img-5">
+                </div>
+            </div>
+            
+            <button class="spin-btn" id="spinBtn">¡Girar!</button>
+            <div id="resultado"></div>
+            
+            <div class="photo-scroll">
+                <img src="https://i.ibb.co/WpFHXGxP/IMG-20261128-WA0006.jpg"><img src="https://i.ibb.co/Fqcq7VXZ/IMG-20261128-WA0005.jpg">
+            </div>
+            
+            <h3 style="color: #ff4d6d;">Tus cupones de amor</h3>
+            <div class="coupons">
+                <div class="coupon" onclick="usarCupon(this)">Vale por un abrazo</div>
+                <div class="coupon" onclick="usarCupon(this)">Vale por un beso</div>
+                <div class="coupon" onclick="usarCupon(this)">Vale por una cita</div>
+            </div>
+            
+            <div class="photo-scroll" style="margin-bottom: 60px;">
+                <img src="https://i.ibb.co/VYcTb93c/IMG-20261128-WA0004.jpg"><img src="https://i.ibb.co/Sw2454LL/IMG-20261128-WA0003.jpg">
+            </div>
+            <div class="photo-scroll" style="margin-bottom: 60px;">
+                <img src="https://i.ibb.co/qM89LgBw/IMG-20261128-WA0002.jpg"><img src="https://i.ibb.co/WppPs6JR/IMG-20261128-WA0001.jpg">
+            </div>
+
+            <div class="question-box">
+                <h2>¿Quieres ser mi reina en este viaje llamado vida? 👑</h2>
+                <div class="btn-container">
+                    <button id="btn-si" class="btn-si">¡SÍ! ❤️</button>
+                    <button id="btn-no" class="btn-no">No 😢</button>
+                </div>
+            </div>
+
+            <div id="sobre-magico" class="sobre-oculto">
+                <div class="carta">
+                    <h2>Para mi reina Daniela 👑</h2>
+                    <p>No sabes lo feliz que me hace que seas mi compañera en este viaje llamado vida. Eres la mujer más auténtica, bella y loca que he conocido. Gracias por cada risa, por cada momento y por elegirme.</p>
+                    <p><strong>Te amo con todo mi corazón.</strong></p>
+                    <p class="firma">Con todo mi amor,<br>Enderson ❤️💋</p>
+                </div>
+            </div>
+
+        </div>
+        <footer>Hecho con ❤️ por Enderson</footer>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const btnIniciar = document.getElementById('btn-iniciar');
+        const pantallaInicio = document.getElementById('pantalla-inicio');
+        const contenidoPagina = document.getElementById('contenido-pagina');
+        const musica = document.getElementById('musica');
+
+        btnIniciar.addEventListener('click', () => {
+            pantallaInicio.style.display = 'none';
+            contenidoPagina.style.display = 'block';
+            musica.play().catch(e => console.log("Error al reproducir"));
+            iniciarCorazones();
+        });
+
+        function iniciarCorazones() {
+            const heartsBg = document.getElementById('hearts-bg');
+            for (let i = 0; i < 15; i++) {
+                const h = document.createElement('div'); h.className = 'heart-bg'; h.innerHTML = '❤️'; 
+                h.style.left = Math.random() * 100 + 'vw'; 
+                h.style.animationDuration = (Math.random() * 5 + 5) + 's'; 
+                heartsBg.appendChild(h);
+            }
+        }
+
+        const wheel = document.getElementById('wheel'), spinBtn = document.getElementById('spinBtn'), resultado = document.getElementById('resultado');
+        const premios = ["Un beso", "Masaje", "Abrazo de 1 minuto", "Cena sorpresa", "El amor bien rico"];
+        let girando = false, giroActual = 0;
+
+        spinBtn.addEventListener('click', () => {
+            if (girando) return; 
+            girando = true; spinBtn.disabled = true; resultado.innerText = "";
+            const vueltas = Math.floor(Math.random() * 5 + 5) * 360;
+            const index = Math.floor(Math.random() * premios.length);
+            const angulo = (index * 72) + 36;
+            giroActual += vueltas + (360 - angulo);
+            wheel.style.transform = `rotate(${giroActual}deg)`;
+            setTimeout(() => { resultado.innerText = `¡Ganaste: ${premios[index]}! 🎉`; girando = false; spinBtn.disabled = false; }, 4000);
+        });
+
+        function usarCupon(el) { if (!el.classList.contains('used')) { el.classList.add('used'); el.innerText = "¡Canjeado! ❤️"; } }
+
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const sobreMagico = document.getElementById('sobre-magico');
+
+        btnNo.addEventListener('mouseover', moverBotonNo);
+        btnNo.addEventListener('click', moverBotonNo);
+
+        function moverBotonNo() {
+            const randomX = Math.floor(Math.random() * 200) - 100;
+            const randomY = Math.floor(Math.random() * 100) - 50;
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        btnSi.addEventListener('click', () => {
+            document.querySelector('.btn-container').style.display = 'none';
+            document.querySelector('.question-box h2').style.display = 'none';
+            sobreMagico.classList.add('activo');
+        });
+    </script>
+</body>
+</html>
